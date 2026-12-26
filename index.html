@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>可交付库存公司 | KJKC追跡専用</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#dff3ff 0,#fff 55%);color:#17324a;padding-bottom:96px;overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:16px;width:100%}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 2px 14px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:900;letter-spacing:.02em}.logo span{color:#0098d8}
+.badge{background:#fff3b0;border:1px solid #ffd93d;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#ffe45c,#fff2a8 55%,#bdeaff);border-radius:26px;padding:24px 20px;box-shadow:0 12px 30px rgba(0,120,180,.14)}
+.hero h1{margin:0 0 10px;font-size:clamp(25px,7vw,36px);line-height:1.18;overflow-wrap:anywhere}
+.hero p{margin:0;line-height:1.7;font-weight:600}
+.card{background:#fff;border:1px solid #dceef8;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,90,140,.08);min-width:0}
+.card.inner{box-shadow:none;margin:10px 0;background:#f7fcff}
+h2{margin:0 0 8px;font-size:21px}h3{margin:16px 0 8px;font-size:16px}
+.guide{background:#eef8ff;border-left:5px solid #19a7e8;border-radius:12px;padding:12px;line-height:1.65;font-size:14px;overflow-wrap:anywhere}
+.warn{background:#fff8cf;border-left:5px solid #ffd93d;border-radius:12px;padding:12px;line-height:1.65;font-size:14px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:16px;padding:14px 12px;font-weight:900;font-size:15px;cursor:pointer;background:#eaf6ff;color:#075b83;font-family:inherit;min-width:0}
+button.primary{background:#ffd93d;color:#17324a;box-shadow:0 6px 16px rgba(255,190,0,.35)}
+button.blue{background:#19a7e8;color:#fff}
+button:disabled{opacity:.55;cursor:wait}
+button:active{transform:scale(.98)}
+a.btn{display:block;text-align:center;text-decoration:none;border-radius:16px;padding:14px 12px;font-weight:900;font-size:15px;background:#19a7e8;color:#fff;overflow-wrap:anywhere}
+a.btn.yellow{background:#ffd93d;color:#17324a}
+label{display:block;font-weight:800;margin:14px 0 6px;font-size:14px}
+input,select,textarea{width:100%;min-height:50px;border:1.5px solid #c9e4f3;background:#f7fcff;border-radius:14px;padding:12px;font-size:16px;color:#17324a;font-family:inherit}
+textarea{min-height:132px;resize:vertical;line-height:1.6;text-transform:uppercase}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-size:13px;color:#5b7488;line-height:1.65;overflow-wrap:anywhere}
+.msg{margin-top:12px;padding:12px;border-radius:12px;display:none;line-height:1.6;font-weight:700;overflow-wrap:anywhere}
+.msg.ok{display:block;background:#e9fbef;color:#087443}
+.msg.err{display:block;background:#fff0f0;color:#c62828}
+.msg.info{display:block;background:#eef8ff;color:#075b83}
+.page{display:none}.page.on{display:block}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.steps.four{grid-template-columns:repeat(4,1fr)}
+.step{text-align:center;background:#eef8ff;border-radius:12px;padding:10px 2px;font-size:12px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.step.on{background:#ffd93d}.step.now{background:#19a7e8;color:#fff}.step.done{background:#ffe45c}
+.code{font-size:clamp(18px,5.4vw,24px);font-weight:950;letter-spacing:.06em;text-align:center;background:#fff8cf;border:2px dashed #ffd93d;border-radius:16px;padding:14px;overflow-wrap:anywhere;word-break:break-all}
+.typebadge{display:inline-block;background:#bdeaff;color:#075b83;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:900;margin-bottom:8px}
+.typebadge.yellow{background:#ffd93d;color:#17324a}
+.result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.status-now{font-size:17px;font-weight:950;margin:10px 0 4px;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:0}
+th,td{padding:11px 8px;border-bottom:1px solid #e3f0f8;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#eef8ff;white-space:nowrap}
+.timeline{margin-top:12px}
+.event{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;position:relative;padding:0 0 16px}
+.event:before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:#cfeaf8}
+.event:last-child:before{display:none}
+.dot{width:24px;height:24px;border-radius:50%;background:#d7edf8;border:4px solid #fff;box-shadow:0 0 0 2px #b9dff2;z-index:1}
+.event.done .dot{background:#ffd93d}.event.now .dot{background:#19a7e8}
+.spinner-wrap{text-align:center;padding:18px 8px}
+.spinner{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;border:7px solid #bdeaff;border-top-color:#ffd93d;border-right-color:#19a7e8;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progress{height:12px;background:#eef8ff;border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#ffd93d,#19a7e8);border-radius:999px;transition:width .1s linear}
+.count{font-size:30px;font-weight:950}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(520px,calc(100% - 20px));background:rgba(255,255,255,.97);border:1px solid #dceef8;border-radius:22px;box-shadow:0 10px 30px rgba(0,70,110,.18);display:grid;grid-template-columns:repeat(5,1fr);padding:7px;z-index:20}
+nav button{background:transparent;padding:10px 1px;border-radius:15px;font-size:12px;white-space:nowrap;color:#17324a}
+nav button.on{background:#ffd93d}
+img.preview{max-width:100%;height:auto;border-radius:14px;margin-top:10px;display:none}
+.history-btn{width:100%;text-align:left;margin:6px 0;overflow-wrap:anywhere}
+@media(max-width:390px){.row,.grid{grid-template-columns:1fr}.steps.four{grid-template-columns:repeat(2,1fr)}nav button{font-size:11px}.wrap{padding:12px}.card{padding:15px}.logo{font-size:21px}}
+</style></head><body><div class="wrap">
+
+<header><div class="logo">可交付<span>库存公司</span></div><div class="badge">KJKC 追跡専用・13秒</div></header>
+
+<section id="page-home" class="page on">
+ <div class="hero"><h1>配達のいまを、<br>KJKCで追える。</h1>
+ <p>可交付库存公司は配送業者の追跡専用サイトです。配送業者引き継ぎ → 確定 → 在途中 → 交出 → 快速发货・日本中速へ引き継ぎ → 配達業者名表示 → 完全的の流れを確認できます。ここは時間がほんとにかかります。追跡だけで13秒かかります。</p></div>
+ <div class="card"><p class="warn">発送はできません。可交付库存公司では新しい荷物の発送受付はしていません。発送は荷急運輸からお願いします。ここではKJKCコードの追跡だけができます。</p>
+ <div class="grid" style="margin-top:12px"><button class="primary" onclick="showPage('track')">KJKCを追跡する</button><button class="blue" onclick="showPage('account')">アカウント</button></div>
+ <div class="grid" style="margin-top:10px"><button onclick="showPage('guide')">案内を見る</button><button onclick="showPage('account')">安全なファイル送信</button></div></div>
+ <div class="card"><h2>配達の流れ</h2>
+ <div class="steps"><div class="step on">1. 配送業者引き継ぎ</div><div class="step">2. 確定</div><div class="step">3. 在途中</div><div class="step">4. 交出</div><div class="step">5. 快速/中速へ引き継ぎ</div><div class="step">6. 配達業者名表示</div><div class="step">7. 完全的</div></div>
+ <p class="small">輸送エクスペディから可交付库存公司へ引き渡されると、KJKC＋数字9桁の追跡コードが発行されます。そのコードをここで入力してください。追跡結果が出るまで13秒、くるくる表示でお待ちください。まれに途中で3日ほど進まないこともあります。</p></div>
+</section>
+
+<section id="page-track" class="page">
+ <div class="card"><h2>KJKC追跡</h2>
+ <p class="guide">可交付库存公司の追跡コード（KJKC＋数字9桁）を入力してください。配送業者引き継ぎ → 確定 → 在途中 → 交出 → 快速发货・日本中速へ引き継ぎ → 配達業者名表示 → 完全的を表示します。追跡には13秒かかります。</p>
+ <p class="warn" style="margin-top:10px">発送はできません。追跡専用です。</p>
+ <label for="trackCode">追跡コード（KJKC）</label>
+ <input id="trackCode" placeholder="KJKC000000000" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase">
+ <button id="trackBtn" class="primary" style="width:100%;margin-top:12px" onclick="searchTrack()">追跡する</button>
+ <div id="trackMsg" class="msg"></div>
+ <div id="trackResult"></div></div>
+ <div class="card"><h2>最近追跡したKJKC</h2><div id="historyList"><p class="small">まだありません。</p></div>
+ <button style="width:100%;margin-top:8px" onclick="clearHistory()">履歴を消す</button></div>
+</section>
+
+<section id="page-account" class="page">
+ <div class="card"><h2>アカウント・認証</h2>
+ <p class="guide">ニックネーム・メールアドレス・パスワード（6文字以上）を入力して「認証コードを送る」を押すと、認証コードをメールで送ります。コードは画面に表示されません。登録情報はこの端末内に保存されます。</p>
+ <div id="accountState" class="small" style="margin-top:10px"></div>
+ <label for="nick">ニックネーム</label><input id="nick" autocomplete="nickname">
+ <label for="email">メールアドレス</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+ <label for="pass">パスワード（6文字以上）</label><input id="pass" type="password" autocomplete="new-password">
+ <button class="primary" style="width:100%;margin-top:14px" onclick="sendAuth()">認証コードを送る</button>
+ <label for="authCode">認証コード（6桁）</label><input id="authCode" inputmode="numeric" maxlength="6" placeholder="メールに届いた6桁">
+ <div class="small" id="authTimer"></div>
+ <div class="row" style="margin-top:10px"><button class="blue" onclick="verifyAuth()">認証して登録</button><button onclick="sendAuth(true)">再送信</button></div>
+ <button style="width:100%;margin-top:10px" onclick="login()">ログイン</button>
+ <button style="width:100%;margin-top:10px" onclick="logout()">ログアウト</button>
+ <div id="accountMsg" class="msg"></div></div>
+
+ <div class="card"><h2>安全なファイル送信</h2>
+ <p class="guide">画像（PNG・JPEG・WebP）またはPDF、2MBまで。外部へ送信せず、この端末内だけに保存します。保存したファイルは下に表示され、削除もできます。</p>
+ <label for="fileInput">ファイルを選ぶ</label>
+ <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,application/pdf">
+ <button class="blue" style="width:100%;margin-top:12px" onclick="saveFile()">端末内に安全に保存</button>
+ <img id="filePreview" class="preview" alt="選択した画像のプレビュー">
+ <div id="savedFileInfo" class="small" style="margin-top:10px"></div>
+ <button id="deleteFileBtn" style="width:100%;margin-top:8px;display:none" onclick="deleteFile()">保存したファイルを削除</button>
+ <div id="fileMsg" class="msg"></div></div>
+</section>
+
+<section id="page-guide" class="page">
+ <div class="card"><h2>案内</h2>
+ <p class="warn">発送はできません。可交付库存公司は追跡専用で、新しい荷物の発送受付はしていません。</p>
+ <div class="tablewrap" style="margin-top:12px"><table>
+ <tr><th>段階</th><th>意味</th></tr>
+ <tr><td><b>1. 配送業者引き継ぎ</b></td><td>可交付库存公司へ引き継がれました</td></tr>
+ <tr><td><b>2. 確定</b></td><td>配送が確定しました</td></tr>
+ <tr><td><b>3. 在途中</b></td><td>輸送中です（まれに3日ほど進まないことがあります）</td></tr>
+ <tr><td><b>4. 交出</b></td><td>交出しました</td></tr>
+ <tr><td><b>5. 快速/中速へ引き継ぎ</b></td><td>快速发货か日本中速へまた引き継がれます</td></tr>
+ <tr><td><b>6. 配達業者名表示</b></td><td>最終配達業者名とコードを表示します</td></tr>
+ <tr><td><b>7. 完全的</b></td><td>配達が完了しました</td></tr>
+ </table></div></div>
+ <div class="card"><h2>コードについて</h2>
+ <p class="guide">・KJKC＋数字9桁だけ追跡できます<br>・追跡には13秒かかります（くるくる＋残り秒数＋進捗バーのあと結果を表示）<br>・小文字でも大丈夫（自動で大文字にします）<br>・URLの末尾に ?code=KJKC000000000 と付けると自動で追跡します<br>・NK／DR／CN／WQPUER／KSFD／WQYIOXRY はオールトラックでまとめて追跡できます</p>
+ <div class="row" style="margin-top:12px">
+ <a class="btn" href="../tracking-portal/" target="_blank" rel="noopener">オールトラックを開く</a>
+ <a class="btn yellow" href="https://shamir200612-netizen.github.io/j/" target="_blank" rel="noopener">荷急運輸を開く（発送はこちら）</a></div></div>
+</section>
+
+
+<section id="page-admin" class="page">
+ <div class="card"><h2>可交付库存公司管理</h2><p class="guide">管理コードを入力すると、輸送一覧の確認とステータスの手動変更ができます。</p>
+ <div id="adminGate">
+ <label>管理コード</label><input id="adminCode" type="password" autocomplete="off" placeholder="管理コードを入力">
+ <button class="primary" style="width:100%;margin-top:12px" onclick="adminLogin()">管理画面を開く</button>
+ </div>
+ <div id="adminMain" style="display:none">
+ <label>検索（コード・品名）</label><input id="adminSearch" placeholder="WQPUER / 品名" oninput="renderAdmin()">
+ <div class="row" style="margin-top:10px"><button class="blue" onclick="loadAdmin()">一覧を更新</button><button onclick="adminLogout()">閉じる</button></div>
+ <div id="adminList" style="margin-top:12px"></div>
+ </div>
+ <div id="adminMsg" class="msg"></div></div>
+</section>
+
+</div>
+
+<nav>
+<button data-nav="home" class="on" onclick="showPage('home')">ホーム</button>
+<button data-nav="track" onclick="showPage('track')">追跡</button>
+<button data-nav="account" onclick="showPage('account')">アカウント</button>
+<button data-nav="guide" onclick="showPage('guide')">案内</button>
+<button data-nav="admin" onclick="showPage('admin')">管理</button>
+</nav>
+
+<script>
+
+const GAS_URL='https://script.google.com/macros/s/AKfycbxLj77EG5YHf1d--ONsfyz1t_ZEkiFQta4HvF76bQGggmYNqjTXGD7SYGVJylhsjMH7IQ/exec';
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='page-'+p));document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('on',x.dataset.nav===p));window.scrollTo({top:0,behavior:'smooth'});}
+function msg(id,text,type){const e=$(id);if(!e)return;e.textContent=text;e.className='msg '+(type||'ok');}
+function fmt(t){const d=new Date(t);return isNaN(d)?'':d.toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});}
+async function gasGet(d){const r=await fetch(GAS_URL+'?'+new URLSearchParams(d));return r.json();}
+async function copyText(text,msgId){try{await navigator.clipboard.writeText(text);if(msgId)msg(msgId,'コード「'+text+'」をコピーしました。');}catch(e){if(msgId)msg(msgId,'コピーできませんでした。コードを長押ししてコピーしてください：'+text,'err');}}
+/* ===== アカウント・認証 ===== */
+const ACC_KEY='kejiaofuAccount',LOGIN_KEY='kejiaofuLogin',FILE_KEY='kejiaofuFile';
+async function hash(text){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+let authDeadline=0,authTimerId=null,pending=null;
+function startTimer(){clearInterval(authTimerId);authDeadline=Date.now()+5*60*1000;const tick=()=>{const left=Math.max(0,authDeadline-Date.now());$('authTimer').textContent=left?'認証コードの残り有効時間：'+Math.floor(left/60000)+'分'+String(Math.floor(left%60000/1000)).padStart(2,'0')+'秒':'認証コードの有効期限が切れました。再送信してください。';if(!left)clearInterval(authTimerId);};tick();authTimerId=setInterval(tick,1000);}
+async function sendAuth(resend){
+ const nick=$('nick').value.trim(),email=$('email').value.trim(),pass=$('pass').value;
+ if(!nick||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||pass.length<6)return msg('accountMsg','ニックネーム、正しいメールアドレス、6文字以上のパスワードを入力してください。','err');
+ pending={nick:nick,email:email,passHash:await hash(pass)};
+ try{const r=await gasGet({action:'sendCode',email:email,purpose:'register'});if(r&&r.ok===false)throw new Error(r.message||'送信失敗');startTimer();msg('accountMsg',(resend?'認証コードを再送信しました。':'認証コードをメールで送りました。')+'メールを確認して6桁コードを入力してください。');}
+ catch(e){msg('accountMsg','認証コードの送信に失敗しました。理由：'+e.message,'err');}}
+async function verifyAuth(){
+ if(!pending)return msg('accountMsg','先に「認証コードを送る」を押してください。','err');
+ const code=$('authCode').value.trim();if(!/^\d{6}$/.test(code))return msg('accountMsg','6桁の認証コードを入力してください。','err');
+ try{const r=await gasGet({action:'verifyCode',email:pending.email,code:code});if(!r||!r.ok)return msg('accountMsg',(r&&r.message)||'認証コードが違います。','err');
+ localStorage.setItem(ACC_KEY,JSON.stringify({nick:pending.nick,email:pending.email,passHash:pending.passHash,verified:true}));
+ localStorage.setItem(LOGIN_KEY,pending.email);renderAccount();msg('accountMsg','登録が完了しました。ログイン中です。追跡へ進めます。');}
+ catch(e){msg('accountMsg','認証に失敗しました。通信を確認してもう一度お試しください。','err');}}
+async function login(){
+ const email=$('email').value.trim(),pass=$('pass').value;let a=null;try{a=JSON.parse(localStorage.getItem(ACC_KEY)||'null');}catch(e){}
+ if(!a||a.email!==email||a.passHash!==await hash(pass))return msg('accountMsg','メールアドレスまたはパスワードが違います。未登録の場合はアカウント作成から始めてください。','err');
+ localStorage.setItem(LOGIN_KEY,email);renderAccount();msg('accountMsg','ログインしました。');}
+function logout(){localStorage.removeItem(LOGIN_KEY);renderAccount();msg('accountMsg','ログアウトしました。');}
+function renderAccount(){let a=null;try{a=JSON.parse(localStorage.getItem(ACC_KEY)||'null');}catch(e){}const le=localStorage.getItem(LOGIN_KEY);$('accountState').textContent=a?(le===a.email?a.nick+' さんでログイン中です。':'登録済みです。ログインしてください。'):'まだアカウントがありません。';}
+/* ===== 安全なファイル送信（端末内保存のみ） ===== */
+function renderSavedFile(){let f=null;try{f=JSON.parse(localStorage.getItem(FILE_KEY)||'null');}catch(e){}
+ if(!f){$('savedFileInfo').textContent='保存済みのファイルはありません。';$('deleteFileBtn').style.display='none';$('filePreview').style.display='none';return;}
+ $('savedFileInfo').textContent='保存済み：「'+f.name+'」（'+Math.max(1,Math.round(f.size/1024))+'KB／'+fmt(f.savedAt)+'）外部へは送信していません。';
+ $('deleteFileBtn').style.display='block';
+ if(f.type&&f.type.indexOf('image/')===0){$('filePreview').src=f.data;$('filePreview').style.display='block';}else{$('filePreview').style.display='none';}}
+function saveFile(){
+ const f=$('fileInput').files[0];if(!f)return msg('fileMsg','ファイルを選んでください。','err');
+ if(['image/png','image/jpeg','image/webp','application/pdf'].indexOf(f.type)<0)return msg('fileMsg','画像（PNG・JPEG・WebP）またはPDFだけ保存できます。','err');
+ if(f.size>2*1024*1024)return msg('fileMsg','2MBまでのファイルにしてください。','err');
+ const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem(FILE_KEY,JSON.stringify({name:f.name,type:f.type,size:f.size,data:reader.result,savedAt:Date.now()}));renderSavedFile();msg('fileMsg','「'+f.name+'」をこの端末内に保存しました。外部へは送信していません。');}catch(e){msg('fileMsg','保存できませんでした。端末の空き容量を確認してください。','err');}};
+ reader.onerror=()=>msg('fileMsg','ファイルを読み込めませんでした。','err');reader.readAsDataURL(f);}
+function deleteFile(){localStorage.removeItem(FILE_KEY);$('fileInput').value='';renderSavedFile();msg('fileMsg','保存したファイルを削除しました。');}
+
+const KJ_STAGES=['配送業者引き継ぎ','確定','在途中','交出','快速发货・日本中速へ引き継ぎ','配達業者名表示','完全的'];
+/*PURE-START*/
+function normalizeCode(v){return String(v||'').trim().toUpperCase().replace(/[\s-]/g,'');}
+function isKjkc(code){return /^KJKC\d{9}$/.test(normalizeCode(code));}
+function kjStageFromServer(r){
+ if(!r||!r.ok)return null;
+ if(typeof r.kejiaofuStatusIndex==='number')return r.kejiaofuStatusIndex;
+ if(typeof r.statusIndex!=='number')return null;
+ const idx=r.statusIndex;if(idx<5)return -1;return idx>=12?6:(idx>=10?5:idx-5);}
+/*PURE-END*/
+function stepsHtml(nowIdx){
+ return '<div class="steps">'+KJ_STAGES.map((s,i)=>{
+  const cls=(typeof nowIdx==='number'&&nowIdx>=0)?(i<nowIdx?'done':(i===nowIdx?'now':'')):'';
+  return '<div class="step '+cls+'">'+(i+1)+'. '+esc(s)+'</div>';}).join('')+'</div>';}
+function renderKj(code,nowIdx,note,extra){
+ $('trackResult').innerHTML='<div class="card inner"><span class="typebadge">KJKC ・ 可交付库存公司</span>'
+  +'<div class="code">'+esc(code)+'</div>'
+  +'<p class="status-now">'+(nowIdx===null?'配送業者「可交付库存公司」の追跡コードです':(nowIdx<0?'まだ可交付库存公司への引渡し前です':'いま：'+KJ_STAGES[nowIdx]))+'</p>'
+  +stepsHtml(nowIdx)
+  +'<div class="timeline">'+KJ_STAGES.map((s,i)=>{
+     const cls=(typeof nowIdx==='number'&&nowIdx>=0)?(i<nowIdx?'done':(i===nowIdx?'now':'')):'';
+     const state=(typeof nowIdx==='number'&&nowIdx>=0)?(i<nowIdx?'完了':(i===nowIdx?'いまここ':'これから')):'';
+     return '<div class="event '+cls+'"><div class="dot"></div><div><b>'+(i+1)+'. '+esc(s)+'</b>'+(state?'<div class="small">'+state+'</div>':'')+'</div></div>';}).join('')+'</div>'
+  +(extra||'')+'<p class="small">'+esc(note)+' 可交付库存公司は追跡のみで、発送はできません。</p>'+'<label>追跡コードをメールで受け取る</label><input type="email" id="mail-'+esc(code)+'" placeholder="you@example.com">'+'<button class="blue" style="width:100%;margin-top:8px" onclick="mailCode(\''+code+'\')">メールで送信</button><div id="mailmsg-'+esc(code)+'" class="msg"></div>'
+  +'<button class="primary" style="width:100%;margin-top:10px" onclick="copyText(\''+code+'\',\'trackMsg\')">コードをコピー</button></div>';}
+let tracking=false;
+async function searchTrack(){
+ if(tracking)return;
+ const code=normalizeCode($('trackCode').value);
+ $('trackCode').value=code;
+ if(!code)return msg('trackMsg','KJKCコードを入力してください。','err');
+ if(!isKjkc(code)){
+  $('trackResult').innerHTML='';
+  if(code.indexOf('KJKC')===0)return msg('trackMsg','形式は KJKC＋数字9桁 です。桁数を確認してください。','err');
+  return msg('trackMsg','ここではKJKCコードだけ追跡できます。NK／DR／CN／WQPUER／KSFD／WQYIOXRY はオールトラックで追跡してください。','err');}
+ $('trackMsg').className='msg';
+ tracking=true;
+ const btn=$('trackBtn');btn.disabled=true;btn.textContent='追跡中…（13秒）';
+ const started=Date.now();
+ let remain=13;
+ const drawSpinner=()=>{
+  $('trackResult').innerHTML='<div class="card inner"><div class="spinner-wrap"><div class="spinner"></div>'
+   +'<p><b>可交付库存公司で追跡しています…</b></p>'
+   +'<div class="count">'+remain+'</div>'
+   +'<div class="progress"><div style="width:'+Math.round((13-remain)/13*100)+'%"></div></div>'
+   +'<p class="small">ここは時間がほんとにかかります。追跡だけで13秒かかります。あと '+remain+' 秒、このままお待ちください。</p></div></div>';};
+ drawSpinner();
+ const tick=setInterval(()=>{remain=Math.max(0,13-Math.floor((Date.now()-started)/1000));drawSpinner();if(remain<=0)clearInterval(tick);},250);
+ let nowIdx=null,note='可交付库存公司の流れは「配送業者引き継ぎ → 確定 → 在途中 → 交出 → 快速/中速へ引き継ぎ → 配達業者名表示 → 完全的」です。',extra='';
+ try{
+  const r=await gasGet({action:'transportTrack',code:code});
+  if(r&&r.ok&&typeof r.statusIndex==='number'){
+   nowIdx=kjStageFromServer(r);
+   if(nowIdx!==null&&nowIdx>=0)note='13秒の追跡が完了しました。サーバーで確認した現在の段階を表示しています。'+(r.parentCode?'輸送エクスペディ番号：'+r.parentCode+'。':'');
+   else if(nowIdx===-1)note='輸送エクスペディからの引渡しが終わると、配送業者引き継ぎから始まります。';
+   if(nowIdx!==null&&nowIdx>=4&&r.finalCode){const site=r.finalKind==='chusoku'?'chusoku':'kaisoku';
+    extra='<p class="small">最終配達業者：<b>'+esc(r.finalCompany)+'</b>・<b>'+esc(r.finalCode)+'</b><br><a href="../'+site+'/?code='+encodeURIComponent(r.finalCode)+'" target="_blank" rel="noopener">'+esc(r.finalCompany)+'で追跡する</a></p>';}
+  }else{
+   note='13秒の追跡が完了しました。サーバーで現在の段階を確認できませんでした。流れを表示しています。輸送エクスペディの追跡番号（WQPUER）から一続きの状況も確認できます。';
+  }
+ }catch(e){
+  note='13秒の追跡が完了しました。通信で現在の段階を確認できませんでした。流れを表示しています。時間をおいてもう一度お試しください。';
+ }
+ const wait=Math.max(0,13000-(Date.now()-started));
+ await new Promise(res=>setTimeout(res,wait));
+ clearInterval(tick);
+ renderKj(code,nowIdx,note,extra);
+ saveHistory(code);
+ tracking=false;
+ btn.disabled=false;btn.textContent='追跡する';
+}
+function saveHistory(code){
+ let h=[];try{h=JSON.parse(localStorage.getItem('kejiaofuHistory')||'[]');}catch(e){}
+ h=h.filter(x=>x!==code);h.unshift(code);
+ localStorage.setItem('kejiaofuHistory',JSON.stringify(h.slice(0,20)));renderHistory();}
+function renderHistory(){
+ let h=[];try{h=JSON.parse(localStorage.getItem('kejiaofuHistory')||'[]');}catch(e){}
+ $('historyList').innerHTML=h.length?h.map(c=>'<button class="history-btn" onclick="useHistory(\''+c+'\')">'+esc(c)+'</button>').join(''):'<p class="small">まだありません。</p>';}
+function useHistory(code){$('trackCode').value=code;showPage('track');searchTrack();}
+function clearHistory(){localStorage.removeItem('kejiaofuHistory');renderHistory();}
+$('trackCode').addEventListener('keydown',e=>{if(e.key==='Enter')searchTrack();});
+
+async function mailCode(code){
+ const inp=document.getElementById('mail-'+code),email=inp?inp.value.trim():'';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg('mailmsg-'+code,'メールアドレスを入力してください。','err');
+ msg('mailmsg-'+code,'メールを送信しています…','info');
+ try{const r=await gasGet({action:'sendTrackCode',email:email,code:code,kind:'kejiaofu'});
+  if(r&&r.ok)return msg('mailmsg-'+code,'追跡コード '+code+' をメールで送信しました。');
+  throw new Error((r&&r.message)||'送信できませんでした');
+ }catch(e){msg('mailmsg-'+code,'メール送信に失敗しました。理由：'+e.message,'err');}}
+/* ===== 管理 ===== */
+const ADMIN_HASH='29b72132c16974cc52c0c7d3f643261a74a62e9e2bdfb52b5129f6f14c5e3e25';
+const ADMIN_STAGES=[['輸送エクスペディ','輸送受託'],['輸送エクスペディ','輸送先確定'],['輸送エクスペディ','輸送中'],['輸送エクスペディ','輸送完了'],['輸送エクスペディ','配送業者に引渡し'],['可交付库存公司','配送業者引き継ぎ'],['可交付库存公司','確定'],['可交付库存公司','在途中'],['可交付库存公司','交出'],['可交付库存公司','快速发货・日本中速へ引き継ぎ'],['配達業者','配達業者名表示（集荷）'],['配達業者','配達中'],['可交付库存公司','完全的']];
+let adminListData=[],adminCodeSaved='';
+async function adminLogin(){
+ const code=$('adminCode').value;
+ if(!code)return msg('adminMsg','管理コードを入力してください。','err');
+ if(await hash(code)!==ADMIN_HASH)return msg('adminMsg','管理コードが違います。','err');
+ adminCodeSaved=code;sessionStorage.setItem('kejiaofuAdmin',code);
+ $('adminGate').style.display='none';$('adminMain').style.display='block';
+ msg('adminMsg','管理画面を開きました。');loadAdmin();}
+function adminLogout(){adminCodeSaved='';sessionStorage.removeItem('kejiaofuAdmin');
+ $('adminGate').style.display='block';$('adminMain').style.display='none';$('adminCode').value='';}
+async function loadAdmin(){
+ msg('adminMsg','輸送一覧を取得しています…','info');
+ try{const r=await gasGet({action:'transportList',adminCode:adminCodeSaved});
+  if(r&&r.ok){adminListData=r.list||[];renderAdmin();
+   msg('adminMsg','サーバー（スプレッドシート）の一覧です。'+adminListData.length+'件'+(typeof r.quotaRemaining==='number'&&r.quotaRemaining>=0?'／メール残り送信可能数：'+r.quotaRemaining+'通':''));return;}
+  throw new Error((r&&r.message)||'取得失敗');
+ }catch(e){adminListData=[];renderAdmin();
+  msg('adminMsg','サーバーから輸送一覧を取得できませんでした。理由：'+e.message,'err');}}
+function renderAdmin(){
+ const q=($('adminSearch').value||'').trim().toUpperCase();
+ const rows=adminListData.filter(p=>!q||String(p.code).toUpperCase().includes(q)||String(p.deliveryCode||'').includes(q)||String(p.finalCode||'').includes(q)||String(p.item||'').toUpperCase().includes(q)||String(p.email||'').toUpperCase().includes(q));
+ $('adminList').innerHTML=rows.length?rows.map(p=>{
+  const stg=(p.stages&&p.stages.length)?p.stages:ADMIN_STAGES;
+  const idx=Math.min(Math.max(+p.statusIndex||0,0),stg.length-1);
+  const cur=stg[idx];
+  const opts=stg.map((s,i)=>'<option value="'+i+'"'+(i===idx?' selected':'')+'>'+s[0]+'・'+s[1]+'</option>').join('')
+   +'<option value="auto">手動設定を解除（可交付库存公司は自動・最終配達は手動）</option>';
+  return '<div class="card inner"><div class="code" style="font-size:18px">'+esc(p.code)+'</div>'
+  +'<p class="small">'+esc(p.item||'')+(p.size?'（'+esc(p.size)+'サイズ）':'')+(p.fee?'／¥'+Number(p.fee).toLocaleString():'')
+  +'<br>受託：'+fmt(p.createdAt)+'／いま：<b>'+cur[0]+'・'+cur[1]+'</b>'+(p.manual?'（手動設定）':'（引渡しまで自動・集荷以降は手動）')+'</p>'
+  +'<label>ステータスを手動変更</label><select id="adm-'+esc(p.code)+'">'+opts+'</select>'
+  +'<button class="blue" style="width:100%;margin-top:8px" onclick="adminUpdate(this,\''+esc(p.code)+'\')">このステータスに変更</button></div>';}).join('')
+ :'<p class="small">該当する輸送はありません。</p>';}
+async function adminUpdate(btn,code){
+ if(btn.disabled)return;btn.disabled=true;btn.textContent='変更中…';
+ const v=document.getElementById('adm-'+code).value;
+ try{const r=await gasGet({action:'transportUpdate',adminCode:adminCodeSaved,code:code,statusIndex:v});
+  if(r&&r.ok){msg('adminMsg',code+' のステータスを変更しました。');loadAdmin();return;}
+  throw new Error((r&&r.message)||'更新失敗');
+ }catch(e){msg('adminMsg','ステータス変更に失敗しました。理由：'+e.message,'err');
+  btn.disabled=false;btn.textContent='このステータスに変更';}}
+if(sessionStorage.getItem('kejiaofuAdmin')){adminCodeSaved=sessionStorage.getItem('kejiaofuAdmin');
+ $('adminGate').style.display='none';$('adminMain').style.display='block';}
+$('adminCode').addEventListener('keydown',e=>{if(e.key==='Enter')adminLogin();});
+
+renderAccount();renderSavedFile();renderHistory();
+(function(){
+ const qCode=normalizeCode(new URLSearchParams(location.search).get('code')||'');
+ if(qCode){$('trackCode').value=qCode;showPage('track');searchTrack();}
+})();
+
+</script></body></html>
