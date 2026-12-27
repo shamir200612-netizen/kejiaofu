@@ -225,21 +225,48 @@ function kjStageFromServer(r){
  if(typeof r.statusIndex!=='number')return null;
  const idx=r.statusIndex;if(idx<5)return -1;return idx>=12?6:(idx>=10?5:idx-5);}
 /*PURE-END*/
+
+function mailBoxHtml(code,kind,label){
+ return '<div style="margin-top:10px;text-align:left"><label>'+esc(label)+'をメールで受け取る</label>'
+ +'<input type="email" id="mail-'+esc(code)+'" placeholder="you@example.com">'
+ +'<button class="blue" style="width:100%;margin-top:8px" onclick="mailCode(\''+code+'\',\''+kind+'\')">メールで送信</button>'
+ +'<div id="mailmsg-'+esc(code)+'" class="msg"></div></div>';}
+
+/* ===== 最新コード表示（一般向け簡素化） ===== */
+function trackSiteUrl(code){
+ const site=/^WQPUER/.test(code)?"hakospeed":/^KJKC/.test(code)?"kejiaofu":/^KSFD/.test(code)?"kaisoku":/^WQYIOXRY/.test(code)?"chusoku":"j";
+ return "https://shamir200612-netizen.github.io/"+site+"/?code="+encodeURIComponent(code);}
+function latestBoxHtml(code,kind,company,statusText,detailHtml,attrs){
+ return '<div '+(attrs||"")+' style="background:#eef8ff;border:2px solid #19a7e8;border-radius:16px;padding:16px;margin-top:12px;text-align:center">'
+ +'<div class="small">いまの状況</div>'
+ +'<div style="font-size:19px;font-weight:800;color:#0f2350;line-height:1.5">'+esc(statusText)+'</div>'
+ +'<div class="small" style="margin-top:10px">最新の追跡コード（'+esc(company)+'）・タップでコピー</div>'
+ +'<button type="button" data-copy-code="'+esc(code)+'" style="display:block;width:100%;margin-top:6px;padding:12px 8px;border:0;border-radius:12px;background:#fff;color:#0f2350;font-size:22px;font-weight:800;letter-spacing:.02em;word-break:break-all;cursor:pointer">'+esc(code)+'</button>'
+ +'<p class="small" id="copy-msg-'+esc(code)+'" style="margin:4px 0 0"></p>'
+ +'<a href="'+trackSiteUrl(code)+'" target="_blank" rel="noopener" style="display:block;margin-top:10px;padding:13px;border-radius:12px;background:#ffd93d;color:#0f2350;font-weight:800;text-decoration:none">このコードで追跡する</a>'
+ +(detailHtml?'<details style="margin-top:10px;text-align:left"><summary class="small" style="cursor:pointer">くわしく見る</summary><div class="small">'+detailHtml+'</div></details>':"")
+ +mailBoxHtml(code,kind,"最新の追跡コード")
+ +'</div>';}
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-copy-code]");if(!b)return;
+ const code=b.dataset.copyCode,m=document.getElementById("copy-msg-"+code);
+ try{await navigator.clipboard.writeText(code);if(m)m.textContent="コピーしました。";}
+ catch(err){if(m)m.textContent="コピーできませんでした。コードを長押ししてコピーしてください。";}});
+
+let kjFinal=null;
 function stepsHtml(nowIdx){
  return '<div class="steps">'+KJ_STAGES.map((s,i)=>{
   const cls=(typeof nowIdx==='number'&&nowIdx>=0)?(i<nowIdx?'done':(i===nowIdx?'now':'')):'';
   return '<div class="step '+cls+'">'+(i+1)+'. '+esc(s)+'</div>';}).join('')+'</div>';}
 function renderKj(code,nowIdx,note,extra){
  $('trackResult').innerHTML='<div class="card inner"><span class="typebadge">KJKC ・ 可交付库存公司</span>'
-  +'<div class="code">'+esc(code)+'</div>'
-  +'<p class="status-now">'+(nowIdx===null?'配送業者「可交付库存公司」の追跡コードです':(nowIdx<0?'まだ可交付库存公司への引渡し前です':'いま：'+KJ_STAGES[nowIdx]))+'</p>'
+  +latestBoxHtml((nowIdx!==null&&nowIdx>=4&&kjFinal)?kjFinal.code:code,(nowIdx!==null&&nowIdx>=4&&kjFinal)?kjFinal.kind:'kejiaofu',(nowIdx!==null&&nowIdx>=4&&kjFinal)?kjFinal.company:'可交付库存公司',nowIdx===null||nowIdx<0?'配達業者へ引き渡し中です':nowIdx>=6?'配達が完了しました':nowIdx===5?'配達業者が集荷しました':nowIdx>=4?'配達業者に引き渡されました':nowIdx===2?'輸送中です':'配達業者に引き渡されました',esc(note)+' 可交付库存公司は追跡のみで、発送はできません。'+((nowIdx!==null&&nowIdx>=4&&kjFinal)?'<br>前の追跡コード：'+esc(code)+'（可交付库存公司）':'<br>このあと配達業者のコードに変わります。そのときここに表示します。'))
   +stepsHtml(nowIdx)
   +'<div class="timeline">'+KJ_STAGES.map((s,i)=>{
      const cls=(typeof nowIdx==='number'&&nowIdx>=0)?(i<nowIdx?'done':(i===nowIdx?'now':'')):'';
      const state=(typeof nowIdx==='number'&&nowIdx>=0)?(i<nowIdx?'完了':(i===nowIdx?'いまここ':'これから')):'';
      return '<div class="event '+cls+'"><div class="dot"></div><div><b>'+(i+1)+'. '+esc(s)+'</b>'+(state?'<div class="small">'+state+'</div>':'')+'</div></div>';}).join('')+'</div>'
-  +(extra||'')+'<p class="small">'+esc(note)+' 可交付库存公司は追跡のみで、発送はできません。</p>'+'<label>追跡コードをメールで受け取る</label><input type="email" id="mail-'+esc(code)+'" placeholder="you@example.com">'+'<button class="blue" style="width:100%;margin-top:8px" onclick="mailCode(\''+code+'\')">メールで送信</button><div id="mailmsg-'+esc(code)+'" class="msg"></div>'
-  +'<button class="primary" style="width:100%;margin-top:10px" onclick="copyText(\''+code+'\',\'trackMsg\')">コードをコピー</button></div>';}
+  +'</div>';}
 let tracking=false;
 async function searchTrack(){
  if(tracking)return;
@@ -270,8 +297,7 @@ async function searchTrack(){
    nowIdx=kjStageFromServer(r);
    if(nowIdx!==null&&nowIdx>=0)note='13秒の追跡が完了しました。サーバーで確認した現在の段階を表示しています。'+(r.parentCode?'輸送エクスペディ番号：'+r.parentCode+'。':'');
    else if(nowIdx===-1)note='輸送エクスペディからの引渡しが終わると、配送業者引き継ぎから始まります。';
-   if(nowIdx!==null&&nowIdx>=4&&r.finalCode){const site=r.finalKind==='chusoku'?'chusoku':'kaisoku';
-    extra='<p class="small">最終配達業者：<b>'+esc(r.finalCompany)+'</b>・<b>'+esc(r.finalCode)+'</b><br><a href="../'+site+'/?code='+encodeURIComponent(r.finalCode)+'" target="_blank" rel="noopener">'+esc(r.finalCompany)+'で追跡する</a></p>';}
+   kjFinal=(nowIdx!==null&&nowIdx>=4&&r.finalCode)?{company:r.finalCompany,code:r.finalCode,kind:r.finalKind}:null;
   }else{
    note='13秒の追跡が完了しました。サーバーで現在の段階を確認できませんでした。流れを表示しています。輸送エクスペディの追跡番号（WQPUER）から一続きの状況も確認できます。';
   }
@@ -297,11 +323,11 @@ function useHistory(code){$('trackCode').value=code;showPage('track');searchTrac
 function clearHistory(){localStorage.removeItem('kejiaofuHistory');renderHistory();}
 $('trackCode').addEventListener('keydown',e=>{if(e.key==='Enter')searchTrack();});
 
-async function mailCode(code){
+async function mailCode(code,kind){
  const inp=document.getElementById('mail-'+code),email=inp?inp.value.trim():'';
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg('mailmsg-'+code,'メールアドレスを入力してください。','err');
  msg('mailmsg-'+code,'メールを送信しています…','info');
- try{const r=await gasGet({action:'sendTrackCode',email:email,code:code,kind:'kejiaofu'});
+ try{const r=await gasGet({action:'sendTrackCode',email:email,code:code,kind:kind||'kejiaofu'});
   if(r&&r.ok)return msg('mailmsg-'+code,'追跡コード '+code+' をメールで送信しました。');
   throw new Error((r&&r.message)||'送信できませんでした');
  }catch(e){msg('mailmsg-'+code,'メール送信に失敗しました。理由：'+e.message,'err');}}
